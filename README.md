@@ -1,10 +1,18 @@
 <img src="assets/astra-banner.gif" alt="Astra TTS 像素星空动效横幅" width="1152">
 
+<p>
+  <a href="docs/Astra_TTS_S1_DPO_技术报告.md"><img src="assets/links/technical-report.png" alt="技术报告" width="214" height="46"></a>
+</p>
+<p>
+  <a href="https://github.com/KaimeranFeran/astra-tts/releases/tag/astra-tts"><img src="assets/links/download.png" alt="下载 S1 权重" width="130" height="32"></a>
+  <a href="docs/reproduce.md"><img src="assets/links/reproduce.png" alt="推理与训练" width="115" height="32"></a>
+  <a href="MODEL_CARD.md"><img src="assets/links/model-card.png" alt="模型卡" width="85" height="32"></a>
+  <a href="benchmarks/README.md"><img src="assets/links/benchmarks.png" alt="逐句评测数据" width="130" height="32"></a>
+</p>
+
 # Astra TTS
 
 Astra TTS 是基于 GPT-SoVITS V5 Turbo 中文第一阶段（S1）后训练得到的权重。我们从官方 S1 出发，用 553 对合成语音做离线 DPO 训练。推理沿用官方 S2 和声码器。
-
-[下载 S1 权重](https://github.com/KaimeranFeran/astra-tts/releases/tag/astra-tts) · [技术报告](docs/Astra_TTS_S1_DPO_技术报告.md) · [推理与训练](docs/reproduce.md) · [模型卡](MODEL_CARD.md) · [逐句评测数据](benchmarks/README.md)
 
 ![Astra TTS、GSV V5 Turbo、F5-TTS 与 CosyVoice 3 横向对比表](assets/benchmarks/comparison-table.png)
 
