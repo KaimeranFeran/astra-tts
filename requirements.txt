@@ -1,0 +1,16 @@
+# 最小运行时依赖（仅本仓库脚本直接 import 的包）。
+# 实验机完整快照见 requirements.lock.txt —— 其中包含整机 pip freeze 带上的
+# 无关包（aliyun-python-sdk-*、oss2、agent-detector、gradio 等），只在需要
+# 逐位复现实验环境时使用。
+#
+# PyTorch 请按本机 CUDA 版本单独安装，例如：
+#   pip install --index-url https://download.pytorch.org/whl/cu124 \
+#       torch==2.6.0 torchaudio==2.6.0
+
+numpy>=1.26
+soundfile>=0.12.1
+librosa>=0.10.2
+funasr==1.4.29
+zhconv>=1.4.3
+zhon>=2.0.1
+Pillow>=10.0

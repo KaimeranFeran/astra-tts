@@ -18,3 +18,12 @@ __pycache__/
 *.safetensors
 *.wav
 *.flac
+
+# 本地工具与产物
+.idea/
+.vscode/
+.DS_Store
+outputs/
+*.mp4
+*.pdf
+*.zip
