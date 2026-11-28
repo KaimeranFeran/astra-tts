@@ -4,11 +4,19 @@
 
 Astra TTS 是 GPT-SoVITS V5 Turbo 的中文第一阶段（S1）后训练权重。它从官方 S1 出发，用 553 对合成语音做离线 DPO。推理继续使用官方 S2 和声码器。
 
-[下载 S1 权重](https://github.com/KaimeranFeran/astra-tts/releases/tag/v0.1.0) · [推理与训练](docs/reproduce.md) · [模型卡](MODEL_CARD.md) · [逐句评测数据](benchmarks/README.md)
-
-## 测评结果
+[下载 S1 权重](https://github.com/KaimeranFeran/astra-tts/releases/tag/v0.1.0) · [技术报告](docs/Astra_TTS_S1_DPO_技术报告.md) · [推理与训练](docs/reproduce.md) · [模型卡](MODEL_CARD.md) · [逐句评测数据](benchmarks/README.md)
 
 ![Astra TTS、GSV V5 Turbo、F5-TTS 与 CosyVoice 3 横向对比表](assets/benchmarks/comparison-table.png)
+
+## 训练动机与 Loss
+
+用官方 V5 Turbo 做中文配音，音色已经像参考音了，台词里一个字读错或漏掉，还是得重新生成。我们希望保住原版的音色，让台词第一次生成就更容易读对、读完。评测时，两版对每句使用同一参考音和随机种子，各生成一次。
+
+第一次全量训练用了 1,312 对。两个 epoch 的总 Loss 均值从 **0.96099 降到 0.95429**，DPO 项从 **0.69305 降到 0.69186**。中文开发集的字错率也下降了，但 SeedTTS 全榜字错率超过 50% 的句子从原版的 8 句增至 18 句。追查发现，部分句子的 S1 在连续重复同一个语义 token 后提前结束。我们重新检查负例，留下回读拼音或字数与原文有差异的 **553 对**，从官方 S1 重新起训。发布版使用 β=2.0、正例 NLL 权重 0.02、学习率 5e-6，共 2 个 epoch、36 个优化步。[配对、故障诊断与训练设置](docs/Astra_TTS_S1_DPO_技术报告.md)
+
+按每步样本数加权，发布版第一轮 DPO Loss 的前、后半段均值为 **0.6925 → 0.6913**，第二轮为 **0.6580 → 0.6493**。第一轮 18 步都高于原先设定的 0.65。我们按固定条件下的实际合成结果验收，SeedTTS 中文主榜字错率从 **1.9815% 降至 1.4717%**，严重错误从 **8 句降至 4 句**。[Loss 曲线](training/dpo_loss.png) · [36 步日志](training/train_steps.csv)
+
+## 测评结果
 
 | 测试集 | 指标 | 官方 V5 Turbo | Astra TTS |
 | --- | --- | ---: | ---: |
@@ -22,6 +30,12 @@ Astra TTS 是 GPT-SoVITS V5 Turbo 的中文第一阶段（S1）后训练权重�
 | 游戏独立留出集（400 句） | CAM++ 音色相似度 ↑ | 0.82415 | **0.82903** |
 
 团队两版使用相同参考音、逐句 seed 和 8 步推理，字错率取逐句均值。SeedTTS 的加权图把全量中的固定 400 句各计两次。外部模型来自公开评测，采用其全量成绩。统一对比以 2,020 句主榜口径为准。主榜 WavLM 相似度差值为 +0.00143，按说话人配对的 95% 区间为 −0.00030 至 +0.00333。评分器、推理设置和外部来源见 [评测说明](benchmarks/README.md)。
+
+### 单人盲听
+
+我们安排一位团队成员听完 SeedTTS 固定随机 400 句盲听包中的前 **72 句**。每句随机排列官方原版、第一轮 DPO 和 Astra TTS。69 句填了总体偏好，其中 **33 句无明显区别、26 句两版并列**。剩下 10 句有唯一首选，Astra TTS 与第一轮 DPO 各 4 票，官方原版 2 票。
+
+部分台词听起来略慢。整个随机 400 句里，原版与 Astra TTS 的平均音频时长分别为 **5.713 秒和 5.710 秒**。这次盲听没有覆盖字错率超过 50% 的句子，主要反映普通样本的听感。多数句子难以选出唯一赢家，这批记录也不足以给三版的自然度排序。[完整听审记录与时长对照](docs/Astra_TTS_S1_DPO_技术报告.md#我们的盲听记录400-句里实际听了-72-句)
 
 ![SeedTTS 中文八模型字错率与相似度](assets/benchmarks/seedtts-models.png)
 
