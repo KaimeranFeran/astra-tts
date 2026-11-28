@@ -20,10 +20,9 @@ python -m nltk.downloader -d models/nltk_data averaged_perceptron_tagger_eng
 
 ## 推理
 
-从 [GitHub Release](https://github.com/KaimeranFeran/astra-tts/releases/tag/v0.1.0) 将 `astra-tts-v0.1.0-s1.ckpt` 下载到仓库下的 `weights/`。完整性校验值在 [`training/checkpoint.json`](../training/checkpoint.json)。
+从 [Astra TTS Release](https://github.com/KaimeranFeran/astra-tts/releases/tag/astra-tts) 将 `astra-tts-s1.ckpt` 下载到仓库下的 `weights/`。
 
 ```bash
-sha256sum weights/astra-tts-v0.1.0-s1.ckpt
 cd GPT-SoVITS
 python api_v2.py -a 127.0.0.1 -p 9880 -c ../configs/tts_infer_astra.yaml
 ```
@@ -75,7 +74,7 @@ python fetch_assets.py seedtts
 python eval_benchmark.py run --manifest seedtts_data/zh/meta.lst --steps 8 --synth-workers 3 \
   --metrics paraformer wavlm --output runs/seedtts-official
 python eval_benchmark.py run --manifest seedtts_data/zh/meta.lst --steps 8 --synth-workers 3 \
-  --metrics paraformer wavlm --weights weights/astra-tts-v0.1.0-s1.ckpt --output runs/seedtts-astra
+  --metrics paraformer wavlm --weights weights/astra-tts-s1.ckpt --output runs/seedtts-astra
 python eval_benchmark.py compare --base runs/seedtts-official/metrics.jsonl \
   --candidate runs/seedtts-astra/metrics.jsonl --output runs/seedtts-compare
 ```

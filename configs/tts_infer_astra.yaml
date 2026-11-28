@@ -2,7 +2,7 @@ custom:
   version: v5turbo
   device: cuda:0
   is_half: true
-  t2s_weights_path: ../weights/astra-tts-v0.1.0-s1.ckpt
+  t2s_weights_path: ../weights/astra-tts-s1.ckpt
   vits_weights_path: GPT_SoVITS/pretrained_models/gsv-v5-pretrained/s2Gv5turbo.pth
   bert_base_path: GPT_SoVITS/pretrained_models/chinese-roberta-wwm-ext-large
   cnhuhbert_base_path: GPT_SoVITS/pretrained_models/chinese-hubert-base

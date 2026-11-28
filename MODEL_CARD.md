@@ -1,9 +1,9 @@
-# Astra TTS v0.1.0 模型卡
+# Astra TTS 模型卡
 
 | 项目 | 内容 |
 | --- | --- |
 | 基础模型 | GPT-SoVITS V5 Turbo 原生 `s1v3.ckpt` |
-| 发布文件 | `astra-tts-v0.1.0-s1.ckpt`，310,519,056 字节 |
+| 发布文件 | `astra-tts-s1.ckpt`，310,519,056 字节 |
 | 参数量 | S1 77,606,402；S1 + S2 459,114,698 |
 | 用途 | 在 V5 Turbo 中替换 GPT/S1 权重，使用有权使用的参考语音合成中文 |
 | 配套模型 | 官方 `s2Gv5turbo.pth`、`vocoder.pth` 及参考音和文本编码器 |
