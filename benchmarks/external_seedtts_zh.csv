@@ -1,0 +1,7 @@
+model,label,params_billions,wer_pct,wavlm_sim,evaluator,configuration,source,parameter_source
+VoxCPM2,VoxCPM2,2,0.92,0.79403,UltraEval-Audio 复测,10 步，无去噪,https://github.com/OpenBMB/UltraEval-Audio/blob/main/replication/VoxCPM2.md,https://huggingface.co/openbmb/VoxCPM2
+Qwen3-TTS-12Hz-1.7B-Base,Qwen3-TTS,1.7,0.87,0.7689,UltraEval-Audio 复测,官方推理参数，语音及参考文本,https://github.com/OpenBMB/UltraEval-Audio/blob/main/replication/qwen3_tts.md,模型标称 1.7B
+Fun-CosyVoice3-0.5B-2512,CosyVoice 3,0.5,1.14,0.7755,UltraEval-Audio 复测,cosyvoice3-latest,https://github.com/OpenBMB/UltraEval-Audio/blob/main/replication/CosyVoice3.md,模型标称 0.5B
+F5-TTS,F5-TTS,0.336,1.53,0.75,ZipVoice 论文表 I 复测,官方权重，32 NFE,https://arxiv.org/html/2506.13053#S2.T1,https://arxiv.org/html/2506.13053#S2.T1
+MaskGCT,MaskGCT,1.048,2.4,0.773,ZipVoice 论文表 I 复测,官方权重,https://arxiv.org/html/2506.13053#S2.T1,https://arxiv.org/html/2506.13053#S2.T1
+ZipVoice,ZipVoice,0.123,1.4,0.751,ZipVoice 作者实测,16 NFE,https://arxiv.org/html/2506.13053#S2.T1,https://arxiv.org/html/2506.13053#S2.T1

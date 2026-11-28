@@ -1,0 +1,23 @@
+{
+  "pairs": 553,
+  "dropped": 759,
+  "selection": "SenseVoice rejected pinyin_cer > 0 or len_diff >= 1",
+  "by_stratum": {
+    "polyphone": 200,
+    "long": 258,
+    "emotion": 95
+  },
+  "beta": 2.0,
+  "nll_weight": 0.02,
+  "lr": 5e-06,
+  "epochs": 2,
+  "effective_batch": 32,
+  "max_tokens": 12000,
+  "shuffle_seed": 42,
+  "source_cache": "dpo_pairs/cached_features_bf16.pt",
+  "source_cache_sha256": "cbedb3d93f77a597005c56c80a1bda659fbf9b98b26cca18022d90a5a0f40e9f",
+  "ref_sha256": "87133414860ea14ff6620c483a3db5ed07b44be42e2c3fcdad65523a729a745a",
+  "source_pair_sha256": "d16502b0b65552412be0ded14a6ca911808f4396cd7cf3a1d0d7ab9753aecbfe",
+  "filtered_pair_sha256": "f082d81152a0124fe179a5d783a4a3dfb299a7aa908a04ff3ea235dc9a7c4918",
+  "trainer_sha256": "db5097558f0ff50efaaa6e8dba40fd8c4d96d86c9c741c9d53524d9014a1e23e"
+}

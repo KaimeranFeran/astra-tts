@@ -1,0 +1,46 @@
+{
+  "n": 200,
+  "official": {
+    "paraformer_cer": 4.416446552313788,
+    "sensevoice_cer": 5.081321247201977,
+    "campp_sim": 0.8395379135012626,
+    "paraformer_cer_above50": 0,
+    "sensevoice_cer_above50": 0
+  },
+  "astra": {
+    "paraformer_cer": 3.8525238388996725,
+    "sensevoice_cer": 4.3255627227036095,
+    "campp_sim": 0.8431672897934913,
+    "paraformer_cer_above50": 0,
+    "sensevoice_cer_above50": 0
+  },
+  "paired_astra_minus_official": {
+    "paraformer_cer": {
+      "diff": -0.5639227134141156,
+      "paired_utterance_ci95": [
+        -1.1613765279101642,
+        -0.09291040774989741
+      ],
+      "improved": 35,
+      "worsened": 24,
+      "tied": 141
+    },
+    "sensevoice_cer": {
+      "diff": -0.7557585244983679,
+      "paired_utterance_ci95": [
+        -1.417425749728442,
+        -0.20711616974816402
+      ],
+      "improved": 38,
+      "worsened": 26,
+      "tied": 136
+    },
+    "campp_sim": {
+      "diff": 0.003629376292228699,
+      "paired_utterance_ci95": [
+        -0.001266369856894016,
+        0.008746875599026678
+      ]
+    }
+  }
+}

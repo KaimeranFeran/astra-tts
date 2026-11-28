@@ -1,0 +1,65 @@
+{
+  "seed": 714062,
+  "source_pools": {
+    "genshin": {
+      "files": 22000,
+      "eligible_before_near_dedup": 16104
+    },
+    "starrail": {
+      "files": 22000,
+      "eligible_before_near_dedup": 14934
+    }
+  },
+  "old_dev": {
+    "n": 200,
+    "games": {
+      "genshin": 106,
+      "starrail": 94
+    },
+    "strata": {
+      "polyphone": 75,
+      "emotion": 50,
+      "long": 75
+    },
+    "speakers": 8,
+    "mean_han": 35.515
+  },
+  "excluded_prior": {
+    "dev_fast200.jsonl": 200,
+    "pilot_400.jsonl": 400,
+    "dpo_prompts_8k.jsonl": 8000
+  },
+  "near_duplicate_rule": "exact canonical or fivegram overlap/max >= .80; for 5-12 Han characters also edit distance <=1 against 4-13 character entries",
+  "source_versions": {
+    "genshin": "Genshin6.3_CN",
+    "starrail": "StarRail4.2_CN"
+  },
+  "games": {
+    "starrail": 200,
+    "genshin": 200
+  },
+  "length_bins": {
+    "5-12": 80,
+    "40-55": 80,
+    "56-80": 80,
+    "25-39": 80,
+    "13-24": 80
+  },
+  "focus": {
+    "情绪对白": 100,
+    "专名术语": 80,
+    "多音词语境": 100,
+    "一般叙述对白": 120
+  },
+  "min_max_han": [
+    5,
+    75
+  ],
+  "roles": {
+    "genshin": 190,
+    "starrail": 199
+  },
+  "max_per_role": 2,
+  "ref_clips": 15,
+  "manifest_sha256": "cbd52c78669ded00cd202bfb261708b1c0f486c88ba99360c125f1336c0436b4"
+}

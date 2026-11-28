@@ -1,0 +1,7 @@
+{
+  "filename": "astra-tts-v0.1.0-s1.ckpt",
+  "sha256": "badc45c0bc3faf7d5828b3e845bb3911e5c8792182918f840bc5e1aa9ea2af5e",
+  "size_bytes": 310519056,
+  "upstream_commit": "b4570b876f5c086819ba84e3215472733c6a7b70",
+  "base_s1_sha256": "87133414860ea14ff6620c483a3db5ed07b44be42e2c3fcdad65523a729a745a"
+}

@@ -1,0 +1,11 @@
+{
+  "s1_sha256": "badc45c0bc3faf7d5828b3e845bb3911e5c8792182918f840bc5e1aa9ea2af5e",
+  "steps": 8,
+  "device": "cuda:0",
+  "temperature": 0.7,
+  "top_p": 0.85,
+  "top_k": 1025,
+  "repetition_penalty": 1.35,
+  "cfg_rate": 0,
+  "manifest_sha256": "1dfcf26a42b5dea0ef3b87bcde528a22b92a158812c1d992778e0c01617e954f"
+}

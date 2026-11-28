@@ -1,0 +1,45 @@
+{
+  "n": 1620,
+  "official": {
+    "wer": 2.0356603465166043,
+    "sim": 0.7805234863894221,
+    "gt50": 6,
+    "gt15": 32,
+    "exact": 1231,
+    "severe_contribution_pp": 0.3637065095398429
+  },
+  "astra": {
+    "wer": 1.576120736011499,
+    "sim": 0.7806394106880934,
+    "gt50": 4,
+    "gt15": 16,
+    "exact": 1271,
+    "severe_contribution_pp": 0.24305555555555555
+  },
+  "paired_astra_minus_official": {
+    "wer": {
+      "delta": -0.459539610505105,
+      "speaker_ci95": [
+        -0.7065297208242428,
+        -0.23600023688445676
+      ]
+    },
+    "sim": {
+      "delta": 0.00011592429867129266,
+      "speaker_ci95": [
+        -0.0015339219335389358,
+        0.001892416751107383
+      ]
+    }
+  },
+  "transitions": {
+    "better": 149,
+    "same": 1380,
+    "worse": 91,
+    "both_severe": 4,
+    "only_official_severe": 2,
+    "only_new_severe": 0,
+    "severe_union_delta_pp": -0.12065095398428731,
+    "other_rows_delta_pp": -0.3388886565208177
+  }
+}
