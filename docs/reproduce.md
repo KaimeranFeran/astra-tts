@@ -1,8 +1,10 @@
-# 推理与训练
+# 推理与训练指南
 
-## 运行环境
+如果你手头已经有能跑 GPT-SoVITS V5 Turbo 的环境，只需要去 [Astra TTS Release](https://github.com/KaimeranFeran/astra-tts/releases/tag/astra-tts) 下载 `astra-tts-s1.ckpt`，在 WebUI 或配置文件里把它选作 GPT（S1）权重，SoVITS（S2）继续用官方的 `s2Gv5turbo.pth` 就可以直接推理。下面的步骤主要用于从头搭建相同的评测与训练环境。
 
-原实验为 Linux、Python 3.10、PyTorch 2.6.0+cu124、FFmpeg、RTX 4090 24 GB。推荐先在独立虚拟环境安装 CUDA 版 PyTorch，再安装其余依赖。
+## 1. 环境准备
+
+原始实验运行在 Linux、Python 3.10、PyTorch 2.6.0+cu124、FFmpeg 与单张 RTX 4090（24 GB）上。建议先创建虚拟环境并安装对应 CUDA 版本的 PyTorch，再按锁定文件安装其余依赖：
 
 ```bash
 python3.10 -m venv .venv
@@ -16,24 +18,24 @@ python fetch_assets.py gsv
 python -m nltk.downloader -d models/nltk_data averaged_perceptron_tagger_eng
 ```
 
-如已有 GPT-SoVITS V5 Turbo 环境，可以直接加载发布权重。依赖锁用于还原训练与评测环境。预训练模型下载脚本会访问其上游镜像，文件来源见 [NOTICE](../NOTICE.md)。
+`fetch_assets.py` 会从上游仓库拉取官方预训练模型和前端依赖，各文件的来源说明见 [NOTICE](../NOTICE.md)。
 
-## 推理
+## 2. 加载权重推理
 
-从 [Astra TTS Release](https://github.com/KaimeranFeran/astra-tts/releases/tag/astra-tts) 将 `astra-tts-s1.ckpt` 下载到仓库下的 `weights/`。
+将下载好的 `astra-tts-s1.ckpt` 放到本仓库的 `weights/` 目录下，即可用配套的配置文件启动 GPT-SoVITS API：
 
 ```bash
 cd GPT-SoVITS
 python api_v2.py -a 127.0.0.1 -p 9880 -c ../configs/tts_infer_astra.yaml
 ```
 
-也可以在 V5 Turbo WebUI 选择相同的 S1 文件和官方 S2 `s2Gv5turbo.pth`。用 WebUI 选取权重前，可先把权重放进该安装使用的 GPT 权重目录。复核评测时使用下文脚本。它会固定 8 步推理和逐句 seed。
+如果习惯用 WebUI，把 `astra-tts-s1.ckpt` 复制到 GPT-SoVITS 存放 GPT 权重的目录，刷新列表后选中它，SoVITS 权重选 `s2Gv5turbo.pth` 即可。
 
-## 准备并训练偏好对
+## 3. 采样、配对与 DPO 训练
 
-`rollout_funnel.py` 接受 JSONL 清单。每行至少提供 `utt_id`、`speaker`、`text`、`ref_text`、`ref_audio`、`seed`。训练清单还使用 `stratum` 和 `f0_band` 控制重采样和筛选。可参考 [`configs/manifest.example.jsonl`](../configs/manifest.example.jsonl)，把 `ref_audio` 替换成实际绝对路径。多音词分组应提供 `readings`。`prepare_refs.py` 和 `prepare_manifests.py` 提供本项目的参考音、分层抽样和去重实现。
+采样脚本 `rollout_funnel.py` 读取 JSONL 格式的数据清单，每条记录至少包含 `utt_id`、`speaker`、`text`、`ref_text`、`ref_audio` 和 `seed`。训练清单还会用到 `stratum`（类别分层）和 `f0_band`（参考说话人的音高区间），多音字条目需要附上 `readings` 字段。你可以参考 [`configs/manifest.example.jsonl`](../configs/manifest.example.jsonl) 的格式，把 `ref_audio` 改成实际的本地音频路径；参考音清洗与文本抽样去重逻辑分别在 `prepare_refs.py` 和 `prepare_manifests.py` 中。
 
-在仓库根目录运行。以下命令用已有目标清单合成候选，再对候选评分和过滤。数据量变化时，保留的配对数会随之变化。
+准备好 `data/train.jsonl` 后，在仓库根目录依次执行以下命令，即可完成首轮采样、错题补采、ASR 打分、二次过滤、参考概率缓存和最终的 DPO 训练：
 
 ```bash
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false
@@ -59,9 +61,9 @@ python train_s1_dpo.py train --group C --beta 2.0 --nll-weight 0.02 --effective-
   --epochs 2 --max-tokens 12000 --allow-small --cache runs/astra/cache.pt --output runs/astra/s1.ckpt
 ```
 
-正式训练最终采用 553 对。训练前验证缓存与官方 S1 的 SHA-256 相符。`train` 只加载并更新 S1，缓存从冻结的官方 S1 得到每个正负例的对数概率。项目提供重新构建流程及 [筛选记录](../training/selected_pairs.csv)，而准确复跑原始样本需分别取得 [原始输入](../NOTICE.md)。
+`cache` 阶段会用冻结的官方 S1 预先算出正负序列的对数概率；`train` 阶段只加载并更新 S1，因此单卡几十秒就能跑完。我们正式训练筛出的 553 对样本编号记录在 [`training/selected_pairs.csv`](../training/selected_pairs.csv)，若要完全复现当时的合成样本，需要先按 [NOTICE](../NOTICE.md) 中的说明获取原始语料。
 
-## SeedTTS 中文评测
+## 4. 复核 SeedTTS 中文主榜
 
 ```bash
 git clone --recursive https://github.com/BytedanceSpeech/seed-tts-eval.git
@@ -79,4 +81,4 @@ python eval_benchmark.py compare --base runs/seedtts-official/metrics.jsonl \
   --candidate runs/seedtts-astra/metrics.jsonl --output runs/seedtts-compare
 ```
 
-显存较小时可降低 `--synth-workers`。两次运行应使用相同清单和推理参数。已有输出可通过逐句 seed、参考音和权重哈希核验后复用。[评测说明](../benchmarks/README.md)给出了两种 SeedTTS 汇总口径。
+评测脚本会固定 8 步推理和每句的随机种子。如果显卡显存较小，可以把 `--synth-workers 3` 调小。关于全量主榜与加权口径的差异，请参见 [评测数据说明](../benchmarks/README.md)。
